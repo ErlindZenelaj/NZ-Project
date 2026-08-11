@@ -13,7 +13,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 }
 
 export const provideTranslation = () => ({
-  defaultLanguage: 'en',
+  defaultLanguage: 'al',
   loader: {
     provide: TranslateLoader,
     useFactory: HttpLoaderFactory,

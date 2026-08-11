@@ -11,6 +11,47 @@
 npm-debug.log
 yarn-error.log
 
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.local.*
+*.secret
+*.secrets
+*secret*
+*secrets*
+secrets.json
+secret.json
+
+# Private keys, certificates, and credentials
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.crt
+*.cer
+*.csr
+*.mobileprovision
+*.keystore
+*.jks
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+credentials.json
+token.json
+service-account*.json
+firebase-adminsdk*.json
+google-services.json
+GoogleService-Info.plist
+
+# Backend production/local configuration
+appsettings*.json
+secrets.*.json
+
 # IDEs and editors
 .idea/
 .project
@@ -40,3 +81,5 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+src/app/contactform/contactform.component.ts

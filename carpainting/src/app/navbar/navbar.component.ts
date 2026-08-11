@@ -16,12 +16,12 @@ import {FormsModule} from "@angular/forms";
 })
 export class NavbarComponent {
   links = ['Home', 'Work', 'Contact', 'Gallery'];
-  selectedLanguage: string = 'EN';
-  isEnglish: boolean = true;
+  selectedLanguage: string = 'AL';
+  isEnglish: boolean = false;
 
   constructor(public translateService: TranslateService) {
-    this.translateService.setDefaultLang('en');
-    this.translateService.use('en');
+    this.translateService.setDefaultLang('al');
+    this.translateService.use('al');
   }
 
   getTranslatedLink(link: string): string {

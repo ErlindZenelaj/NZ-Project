@@ -34,7 +34,7 @@ export class ContactformComponent {
   async onSubmit() {
     if (this.contactForm.valid) {
       this.isLoading = true;
-      emailjs.init('thbSO3e4tg66ygkSE');
+      emailjs.init('Ssw4lLEsP4LSAEYBC');
 
       try {
         const response = await emailjs.send("service_ye8us49", "template_lbipmq1", {

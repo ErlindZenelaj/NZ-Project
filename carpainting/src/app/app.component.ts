@@ -9,5 +9,5 @@ import {HomeComponent} from "./home/home.component";
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'carpainting';
+  title = 'Auto Ngjyrosje Naseri';
 }
