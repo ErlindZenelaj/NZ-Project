@@ -1,5 +1,6 @@
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, Renderer2, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, NgZone, OnDestroy, Renderer2, ViewChild} from '@angular/core';
 import Swiper from "swiper";
+import {Autoplay, EffectFade, Keyboard} from 'swiper/modules';
 import 'swiper/swiper-bundle.css';
 import {LangChangeEvent, TranslateModule, TranslateService} from "@ngx-translate/core";
 
@@ -12,19 +13,14 @@ import {LangChangeEvent, TranslateModule, TranslateService} from "@ngx-translate
   standalone: true,
   styleUrl: './slider.component.scss'
 })
-export class SliderComponent implements OnInit, AfterViewInit, OnDestroy {
+export class SliderComponent implements AfterViewInit, OnDestroy {
   @ViewChild('swiperContainer', {static: false}) swiperContainer!: ElementRef;
   @ViewChild('progressBar') progressBar!: ElementRef;
-  swiper: any;
-  progress: number = 0;
-  progressInterval: any;
-  currentSlideAutoplay: number = 3000;
-  isPaused = false;
-  interval: any;
+  swiper?: Swiper;
   selectedLanguage: string = '';
 
 
-  constructor(public translateService: TranslateService, private renderer: Renderer2) {
+  constructor(public translateService: TranslateService, private renderer: Renderer2, private ngZone: NgZone) {
     this.translateService.onLangChange.subscribe((event: LangChangeEvent) => {
       this.selectedLanguage = event.lang.toUpperCase();
     });
@@ -32,30 +28,25 @@ export class SliderComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
 
-  ngOnInit(): void {
-  }
-
   ngAfterViewInit(): void {
     this.initSwiper();
-    this.startProgressBar();
     this.updateTotalSlidesNumber();
     this.updateCurrentSlideNumber();
   }
 
   ngOnDestroy(): void {
-    if (this.progressInterval) {
-      clearInterval(this.progressInterval);
-    }
+    this.swiper?.destroy(true, true);
   }
 
   initSwiper(): void {
-    this.swiper = new Swiper(this.swiperContainer.nativeElement, {
+    // Progress updates only change DOM styles, so they do not need Angular change detection.
+    this.swiper = this.ngZone.runOutsideAngular(() => new Swiper(this.swiperContainer.nativeElement, {
+      modules: [Autoplay, EffectFade, Keyboard],
       effect: "fade",
       loop: true,
       speed: 1000,
       slidesPerView: 1,
       spaceBetween: 0,
-      navigation: true,
       grabCursor: true,
       keyboard: {
         enabled: true,
@@ -69,81 +60,31 @@ export class SliderComponent implements OnInit, AfterViewInit, OnDestroy {
       },
       fadeEffect: {
         crossFade: true
+      },
+      on: {
+        realIndexChange: () => this.updateCurrentSlideNumber(),
+        autoplayTimeLeft: (_swiper, _timeLeft, progress) => this.updateProgressBar(1 - progress)
       }
-    });
-
-    this.updateTotalSlidesNumber();
-
-    this.swiper.on('slideChange', () => {
-      this.updateProgressBar();
-      this.updateCurrentSlideNumber();
-    });
-
-    this.startProgress();
+    }));
   }
 
-  startProgress(): void {
-    clearInterval(this.interval);
-    this.startProgressBar();
-    this.interval = setInterval(() => {
-      if (!this.isPaused) {
-        this.swiper.slideNext();
-        this.startProgressBar();
-      }
-    }, this.currentSlideAutoplay || 3000);
-  }
-
-  startProgressBar(): void {
-    this.progress = 0;
-    this.updateProgressBarWidth(0);
-    setTimeout(() => {
-      this.progress = 100;
-      this.updateProgressBarWidth(this.currentSlideAutoplay);
-    }, 30);
-  }
-
-  resetProgressBar(): void {
-    this.progress = 0;
-    this.updateProgressBarWidth(0);
-  }
-
-  updateProgressBar(): void {
-    clearInterval(this.progressInterval);
-    const currentSlide = this.swiper.slides[this.swiper.realIndex];
-    this.currentSlideAutoplay = parseInt(currentSlide.dataset.swiperAutoplay, 10) || 3000; // Get the autoplay duration for the current slide or use default
-    this.resetProgressBar();
-    this.startProgressBar();
-    this.updateProgressInterval();
-  }
-
-  updateProgressInterval(): void {
-    clearInterval(this.interval);
-    this.interval = setInterval(() => {
-      if (!this.isPaused) {
-        this.swiper.slideNext();
-        this.startProgressBar();
-      }
-    }, this.currentSlideAutoplay);
-  }
-
-  updateProgressBarWidth(duration: number): void {
+  updateProgressBar(progress: number): void {
     const progressBarElement = this.progressBar.nativeElement.querySelector('.progress-bar') as HTMLElement;
     if (progressBarElement) {
-      this.renderer.setStyle(progressBarElement, 'width', `${this.progress}%`);
-      this.renderer.setStyle(progressBarElement, 'transition', `width ${duration}ms linear`);
+      this.renderer.setStyle(progressBarElement, 'width', `${Math.min(1, Math.max(0, progress)) * 100}%`);
     }
   }
 
   updateCurrentSlideNumber(): void {
     const currentSlideNumberElement = document.getElementById('current-slide-number');
-    if (currentSlideNumberElement) {
+    if (this.swiper && currentSlideNumberElement) {
       currentSlideNumberElement.textContent = String(this.swiper.realIndex + 1).padStart(2, '0');
     }
   }
 
   updateTotalSlidesNumber(): void {
     const totalSlideNumberElement = document.getElementById('total-slide-number');
-    if (totalSlideNumberElement) {
+    if (this.swiper && totalSlideNumberElement) {
       totalSlideNumberElement.textContent = String(this.swiper.slides.length).padStart(2, '0');
     }
   }
