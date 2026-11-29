@@ -101,14 +101,24 @@
   </div></section>
   <app-contactform></app-contactform>
 </main>
-<dialog #viewer aria-labelledby="viewer-caption" (close)="restoreFocus()" (click)="$event.target === viewer && closePhoto()" (keydown.arrowleft)="$event.preventDefault();movePhoto(-1)" (keydown.arrowright)="$event.preventDefault();movePhoto(1)">
+<dialog #viewer class="gallery-viewer" [attr.aria-label]="'navbar.Gallery' | translate"
+        (close)="restoreFocus()" (click)="$event.target === viewer && closePhoto()"
+        (keydown.arrowleft)="$event.preventDefault();movePhoto(-1)" (keydown.arrowright)="$event.preventDefault();movePhoto(1)">
   <div class="viewer-inner">
-    <button #viewerClose type="button" class="close" (click)="closePhoto()" [attr.aria-label]="'studio.close' | translate">×</button>
+    <div class="viewer-header">
+      <span class="viewer-count" aria-hidden="true">{{ activePhoto + 1 }} / {{ gallery.length }}</span>
+      <button #viewerClose type="button" autofocus (click)="closePhoto()" [attr.aria-label]="'studio.close' | translate"><span aria-hidden="true">×</span></button>
+    </div>
     @if (viewing && gallery[activePhoto]; as p) {
-      <img [src]="p.src" [attr.srcset]="p.srcset" sizes="90vw" [width]="p.width" [height]="p.height" [alt]="p.alt[lang]">
-      <div class="viewer-bar"><div aria-live="polite"><p id="viewer-caption">{{p.caption[lang]}}</p><small>{{activePhoto + 1}} / {{gallery.length}}</small></div>
-        <button type="button" (click)="movePhoto(-1)" [attr.aria-label]="'studio.prev' | translate">‹</button>
-        <button type="button" (click)="movePhoto(1)" [attr.aria-label]="'studio.next' | translate">›</button></div>
+      <div class="viewer-stage">
+        <img [src]="p.src" [attr.srcset]="p.srcset" sizes="(max-width: 700px) 94vw, (max-width: 1536px) 92vw, 1392px"
+             [width]="p.width" [height]="p.height" [alt]="p.alt[lang]" aria-describedby="viewer-caption">
+      </div>
+      <div class="viewer-bar">
+        <button type="button" (click)="movePhoto(-1)" [attr.aria-label]="'studio.prev' | translate"><span aria-hidden="true">‹</span></button>
+        <p id="viewer-caption" aria-live="polite" aria-atomic="true">{{ p.caption[lang] }} <span class="sr-only">{{ activePhoto + 1 }} / {{ gallery.length }}</span></p>
+        <button type="button" (click)="movePhoto(1)" [attr.aria-label]="'studio.next' | translate"><span aria-hidden="true">›</span></button>
+      </div>
     }
   </div>
 </dialog>

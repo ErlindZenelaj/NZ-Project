@@ -52,6 +52,7 @@
     "email_sent_title": "Your quote request was sent.",
     "confirm_button": "OK",
     "error_msg": "Enter a valid email address.",
+    "name_hint": "E.g. Alex Smith",
     "email_hint": "name@example.com",
     "message_hint": "E.g. Audi A8, scratched front door."
   },

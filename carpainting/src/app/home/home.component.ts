@@ -50,13 +50,8 @@ export class HomeComponent {
     this.opener = opener;
     this.activePhoto = index;
     this.viewing = true;
-    const dialog = this.viewer.nativeElement;
-    dialog.showModal();
-    requestAnimationFrame(() => {
-      if (dialog.open && !dialog.contains(dialog.ownerDocument.activeElement)) {
-        this.viewerClose.nativeElement.focus({ preventScroll: true });
-      }
-    });
+    this.viewer.nativeElement.showModal();
+    this.viewerClose.nativeElement.focus({ preventScroll: true });
   }
 
   closePhoto() { this.viewer.nativeElement.close(); }

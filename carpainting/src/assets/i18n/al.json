@@ -52,6 +52,7 @@
     "email_sent_title": "Kërkesa për ofertë u dërgua.",
     "confirm_button": "OK",
     "error_msg": "Shkruaj një adresë emaili të vlefshme.",
+    "name_hint": "P.sh. Ardit Krasniqi",
     "email_hint": "emri@example.com",
     "message_hint": "P.sh. Audi A8, gërvishtje në derën e përparme."
   },

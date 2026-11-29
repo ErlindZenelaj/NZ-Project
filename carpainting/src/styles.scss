@@ -60,6 +60,10 @@ html {
   scroll-padding-top: 1rem;
 }
 
+html:has(.gallery-viewer[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background: var(--bg);

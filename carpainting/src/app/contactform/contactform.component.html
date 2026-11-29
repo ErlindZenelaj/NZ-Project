@@ -8,7 +8,7 @@
       <div class="fields">
         <div class="field">
           <label for="inquiry-name">{{ 'contact.name' | translate }}</label>
-          <input id="inquiry-name" name="name" formControlName="name" type="text" autocomplete="name" required
+          <input id="inquiry-name" [placeholder]="'contact.name_hint' | translate" name="name" formControlName="name" type="text" autocomplete="name" required
             [readOnly]="state === 'sending'" [attr.aria-invalid]="invalid('name')" [attr.aria-describedby]="invalid('name') ? 'name-error' : null">
           @if (invalid('name')) { <small id="name-error">{{ 'contact.error_1' | translate }}</small> }
         </div>
@@ -23,10 +23,9 @@
       </div>
       <div class="field">
         <label for="inquiry-message">{{ 'contact.message' | translate }}</label>
-        <textarea id="inquiry-message" name="message" formControlName="message" rows="4" required
-          [readOnly]="state === 'sending'" [attr.aria-invalid]="invalid('message')" [attr.aria-describedby]="invalid('message') ? 'message-error message-example' : 'message-example'"></textarea>
+        <textarea id="inquiry-message" [placeholder]="'contact.message_hint' | translate" name="message" formControlName="message" rows="4" required
+          [readOnly]="state === 'sending'" [attr.aria-invalid]="invalid('message')" [attr.aria-describedby]="invalid('message') ? 'message-error' : null"></textarea>
         @if (invalid('message')) { <small id="message-error">{{ 'contact.error_3' | translate }}</small> }
-        <p id="message-example" class="field-hint">{{ 'contact.message_hint' | translate }}</p>
       </div>
       <button class="submit" type="submit" [attr.aria-disabled]="state === 'sending'">
         {{ (state === 'sending' ? 'contact.sending' : 'contact.send') | translate }}
