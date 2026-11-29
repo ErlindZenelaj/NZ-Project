@@ -45,42 +45,50 @@
   </section>
 
   @if (pairs[pairIndex]; as pair) {
-    <section id="comparison" class="comparison-block" aria-labelledby="comparison-title"><div class="wrap comparison-layout">
-      <div class="compare-copy"><p class="kicker"><span></span>{{ 'studio.result' | translate }}</p><h2 id="comparison-title">{{ 'studio.compare' | translate }}</h2>
-        <p>{{ 'studio.comparisonIntro' | translate }}</p>
-        <ul class="comparison-projects">
-          @for (project of pairs; track project.title.en) {
-            <li>
-              <strong>{{ project.title[lang] }}</strong>
-              <p>{{ project.description[lang] }}</p>
-              <a class="secondary" [href]="homeHref() + project.serviceHref">
-                {{ project.service[lang] }}
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></svg>
-              </a>
-            </li>
+    <section id="comparison" class="comparison-block" aria-labelledby="comparison-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="kicker"><span></span>{{ 'studio.result' | translate }}</p>
+            <h2 id="comparison-title">{{ 'studio.compare' | translate }}</h2>
+          </div>
+          <p>{{ 'studio.comparisonIntro' | translate }}</p>
+        </div>
+        <div class="comparison-layout">
+          @if (pairs.length > 1) {
+            <div class="pair-options" role="group" [attr.aria-label]="'studio.comparisonPicker' | translate">
+              @for (option of pairs; track option.title.en) {
+                <button type="button" [attr.aria-pressed]="pairIndex === $index" aria-controls="comparison-photos comparison-details" (click)="selectPair($index)">
+                  {{ option.selectorLabel[lang] }}
+                </button>
+              }
+            </div>
           }
-        </ul>
-      </div>
-      <figure>
-        @if (pairs.length > 1) {
-          <div class="pair-options" role="group" [attr.aria-label]="'studio.comparisonPicker' | translate">
-            @for (option of pairs; track option.title.en) {
-              <button type="button" [attr.aria-pressed]="pairIndex === $index" aria-controls="comparison-photos" (click)="selectPair($index)">
-                {{ option.selectorLabel[lang] }}
-              </button>
+          <figure class="comparison-figure">
+            <div id="comparison-photos" class="compare-frame" [style.--split]="split + '%'">
+              <img [src]="pair.after.src" [attr.srcset]="pair.after.srcset" sizes="(max-width: 800px) 89vw, (max-width: 1600px) 59vw, 945px" [width]="pair.after.width" [height]="pair.after.height" [alt]="pair.after.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
+              <img class="before-image" [src]="pair.before.src" [attr.srcset]="pair.before.srcset" sizes="(max-width: 800px) 89vw, (max-width: 1600px) 59vw, 945px" [width]="pair.before.width" [height]="pair.before.height" [alt]="pair.before.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
+              <span class="compare-label left">{{ 'studio.before' | translate }}</span><span class="compare-label right">{{ 'studio.after' | translate }}</span>
+              <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input type="range" min="0" max="100" [value]="split" (input)="split=+$any($event.target).value" [attr.aria-label]="'studio.compare' | translate" [attr.aria-valuetext]="split + '% ' + ('studio.before' | translate)" aria-describedby="comparison-hint">
+            </div>
+            <figcaption id="comparison-hint">{{ 'studio.drag' | translate }}</figcaption>
+          </figure>
+          <div id="comparison-details" class="comparison-details">
+            @for (project of pairs; track project.title.en) {
+              <article [hidden]="pairIndex !== $index">
+                <h3>{{ project.title[lang] }}</h3>
+                <p>{{ project.description[lang] }}</p>
+                <a class="comparison-service" [href]="homeHref() + project.serviceHref">
+                  {{ project.service[lang] }}
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></svg>
+                </a>
+              </article>
             }
           </div>
-        }
-        <div id="comparison-photos" class="compare-frame" [style.--split]="split + '%'">
-          <img [src]="pair.after.src" [attr.srcset]="pair.after.srcset" sizes="(max-width: 700px) 89vw, (max-width: 1600px) 50vw, 800px" [width]="pair.after.width" [height]="pair.after.height" [alt]="pair.after.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
-          <img class="before-image" [src]="pair.before.src" [attr.srcset]="pair.before.srcset" sizes="(max-width: 700px) 89vw, (max-width: 1600px) 50vw, 800px" [width]="pair.before.width" [height]="pair.before.height" [alt]="pair.before.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
-          <span class="compare-label left">{{'studio.before' | translate}}</span><span class="compare-label right">{{'studio.after' | translate}}</span>
-          <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
-          <input type="range" min="0" max="100" [value]="split" (input)="split=+$any($event.target).value" [attr.aria-label]="'studio.compare' | translate" [attr.aria-valuetext]="split + '% ' + ('studio.before' | translate)">
         </div>
-        <figcaption>{{pair.title[lang]}} <span>{{'studio.drag' | translate}}</span></figcaption>
-      </figure>
-    </div></section>
+      </div>
+    </section>
   }
 
   <section class="section finishes"><div class="wrap finish-layout">

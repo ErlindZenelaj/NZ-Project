@@ -85,7 +85,8 @@ h1 em {
 }
 
 .hero-directions svg,
-.secondary svg {
+.secondary svg,
+.comparison-service svg {
   flex: 0 0 1.125rem;
   width: 1.125rem;
   height: 1.125rem;
@@ -175,7 +176,7 @@ h2 {
   margin-top: 12px;
 }
 
-.section-heading>p,.compare-copy>p:not(.kicker) {
+.section-heading>p {
   color: var(--muted);
   max-width: 39ch;
   line-height: 1.6;
@@ -211,15 +212,55 @@ h2 {
   border-block: 1px solid var(--line);
 }
 
-.comparison-layout {
+.comparison-layout,
+.comparison-block .section-heading {
   display: grid;
-  grid-template-columns: .8fr 1.25fr;
-  align-items: center;
-  gap: clamp(24px,7vw,120px);
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 4rem);
 }
 
-.compare-copy>p:not(.kicker) {
-  margin: 20px 0;
+.comparison-layout {
+  grid-template-areas: 'options .' 'photos details';
+  align-items: start;
+  row-gap: .75rem;
+}
+
+.comparison-figure {
+  grid-area: photos;
+}
+
+.comparison-details {
+  grid-area: details;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.comparison-details h3 {
+  font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+}
+
+.comparison-details p {
+  max-width: 40ch;
+  margin-top: .75rem;
+  color: var(--muted);
+}
+
+.comparison-service {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  margin-top: .5rem;
+  color: var(--accent);
+  font-size: .9375rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.comparison-service:hover,
+.comparison-service:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .24em;
 }
 
 .compare-frame {
@@ -327,33 +368,27 @@ h2 {
   }
 }
 
-figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-  font-size: .88rem;
-}
-
-figcaption span {
+.comparison-figure figcaption {
+  margin-top: .65rem;
   color: var(--muted);
+  font-size: .88rem;
+  text-align: right;
 }
 
 .pair-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  margin-bottom: .65rem;
-  padding: 4px;
-  border-radius: .5rem;
-  background: var(--bg);
+  grid-area: options;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(1.5rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
 }
 
 .pair-options button {
   min-height: 44px;
-  padding: .5rem .65rem;
+  margin-bottom: -1px;
+  padding: .45rem .15rem;
   border: 0;
-  border-radius: .35rem;
+  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--muted);
   font-size: .9375rem;
@@ -364,20 +399,39 @@ figcaption span {
   color: var(--text);
 }
 
-.pair-options [aria-pressed=true] {
-  background: var(--button);
-  color: var(--button-ink);
+.pair-options button[aria-pressed=true] {
+  border-bottom-color: currentColor;
+  color: var(--accent);
 }
 
 .pair-options button:focus-visible {
-  box-shadow: inset 0 -3px currentColor;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: .24em;
 }
 
 @media (forced-colors: active) {
-  .pair-options [aria-pressed=true] {
-    forced-color-adjust: none;
-    background: Highlight;
-    color: HighlightText;
+  .pair-options button[aria-pressed=true] {
+    border-bottom-color: Highlight;
+  }
+}
+
+@media (max-width:800px) {
+  .comparison-block .section-heading {
+    display: block;
+  }
+
+  .comparison-block .section-heading>p {
+    margin-top: 14px;
+  }
+
+  .comparison-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'options' 'photos' 'details';
+  }
+
+  .comparison-details {
+    margin-top: .5rem;
   }
 }
 
@@ -592,7 +646,7 @@ figcaption span {
     max-width: 44ch;
   }
 
-  .service-grid,.comparison-layout {
+  .service-grid {
     grid-template-columns: 1fr;
   }
 
@@ -604,14 +658,6 @@ figcaption span {
     margin-top: 15px;
   }
 
-  .compare-copy>p:not(.kicker) {
-    max-width: 49ch;
-  }
-
-  .comparison-layout {
-    gap: 24px;
-  }
-
   .photo-grid {
     gap: 16px;
   }
@@ -620,11 +666,6 @@ figcaption span {
 @media (max-width:520px) {
   .photo-grid {
     grid-template-columns: 1fr;
-  }
-
-  figcaption {
-    flex-direction: column;
-    gap: 2px;
   }
 }
 
@@ -702,26 +743,6 @@ figcaption span {
 
 .service-link {
   margin-top: .65rem;
-}
-
-.comparison-projects {
-  display: grid;
-  gap: 1rem;
-  list-style: none;
-  margin: 0 0 1.2rem;
-  padding: 0;
-}
-
-.comparison-projects p {
-  margin: .2rem 0;
-  color: var(--muted);
-}
-
-.comparison-projects .secondary {
-  min-height: 44px;
-  margin-top: .35rem;
-  padding: .5rem .875rem;
-  background: var(--bg);
 }
 
 @media (max-width: 700px) {
