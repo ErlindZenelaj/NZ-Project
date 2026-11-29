@@ -1,20 +1,20 @@
 @font-face {
   font-family: 'Barlow Condensed';
-  src: url('/assets/fonts/Barlow_Condensed/BarlowCondensed-SemiBold.ttf') format('truetype');
+  src: url('/assets/fonts/Barlow_Condensed/BarlowCondensed-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Barlow Condensed';
-  src: url('/assets/fonts/Barlow_Condensed/BarlowCondensed-Bold.ttf') format('truetype');
+  src: url('/assets/fonts/Barlow_Condensed/BarlowCondensed-Bold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Barlow Condensed';
-  src: url('/assets/fonts/Barlow_Condensed/BarlowCondensed-SemiBoldItalic.ttf') format('truetype');
+  src: url('/assets/fonts/Barlow_Condensed/BarlowCondensed-SemiBoldItalic.woff2') format('woff2');
   font-weight: 600;
   font-style: italic;
   font-display: swap;
@@ -22,7 +22,7 @@
 
 @font-face {
   font-family: 'DM Sans';
-  src: url('/assets/fonts/DM_Sans/DMSans-VariableFont_opsz,wght.ttf') format('truetype');
+  src: url('/assets/fonts/DM_Sans/DMSans-VariableFont_opsz,wght.woff2') format('woff2');
   font-weight: 100 1000;
   font-display: swap;
 }

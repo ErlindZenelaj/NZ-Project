@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { sitePages, SiteLanguage, workshopDirections } from './site-pages';
-import { servicePhotos } from './studio-photos';
+import { paintingPhotoSizes, servicePhotos } from './studio-photos';
 
 const copy = {
   sq: {
@@ -42,8 +42,8 @@ const copy = {
           <a class="quote" [href]="homeHref + '#contact'">{{ content.action }}</a>
         </div>
         <figure>
-          <img [src]="photo.src" [attr.srcset]="photo.srcset" sizes="(max-width: 720px) 90vw, 43vw"
-               [width]="photo.width" [height]="photo.height" [alt]="photo.alt[language()]">
+          <img [src]="photo.src" [attr.srcset]="photo.srcset" [sizes]="photoSizes"
+               [width]="photo.width" [height]="photo.height" [alt]="photo.alt[language()]" fetchpriority="high">
           <figcaption>{{ photo.caption[language()] }}</figcaption>
         </figure>
       </div>
@@ -76,6 +76,7 @@ const copy = {
 export class PaintingPageComponent {
   readonly language = input.required<SiteLanguage>();
   readonly photo = servicePhotos.paint;
+  readonly photoSizes = paintingPhotoSizes;
   readonly directions = workshopDirections;
   get content() { return copy[this.language()]; }
   get homeHref() { return sitePages.home[this.language()].path; }

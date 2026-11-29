@@ -3,7 +3,7 @@ import { Component, ElementRef, ViewChild, inject, input } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ContactformComponent } from '../contactform/contactform.component';
 import { StudioSceneComponent } from '../studio-scene/studio-scene.component';
-import { comparisonPairs, galleryPhotos, heroPhoto, servicePhotos } from '../studio-photos';
+import { comparisonPairs, galleryPhotos, heroPhoto, heroPhotoSizes, servicePhotos } from '../studio-photos';
 
 @Component({
   selector: 'app-home',
@@ -18,7 +18,13 @@ export class HomeComponent {
   readonly directions = workshopDirections;
   readonly paintingPages = sitePages.paint;
   readonly heroPhoto = heroPhoto;
+  readonly heroPhotoSizes = heroPhotoSizes;
   readonly gallery = galleryPhotos;
+  readonly gallerySizes = [
+    '(max-width: 520px) 89vw, (max-width: 700px) 43vw, (max-width: 1600px) 51vw, 820px',
+    '(max-width: 520px) 89vw, (max-width: 700px) 43vw, (max-width: 1600px) 36vw, 580px',
+    '(max-width: 520px) 89vw, (max-width: 700px) 43vw, (max-width: 1600px) 28vw, 450px',
+  ];
   readonly pairs = comparisonPairs;
   readonly services = [
     { key: 'paint', title: 'painting.layout_1.paint', photo: servicePhotos.paint },

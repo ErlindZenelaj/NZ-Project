@@ -17,13 +17,16 @@ function photo(stem: string, height: number, caption: PhotoText, alt: PhotoText,
   const base = 'assets/studio/photos/' + stem;
   return {
     src: base + '-' + width + '.webp',
-    srcset: [480, 960, width].map(width => base + '-' + width + '.webp ' + width + 'w').join(', '),
+    srcset: [480, 768, 960, width].map(width => base + '-' + width + '.webp ' + width + 'w').join(', '),
     width,
     height,
     caption,
     alt,
   };
 }
+
+export const heroPhotoSizes = '(max-width: 700px) 100vw, (max-width: 850px) 58vw, (max-width: 1600px) 60vw, 960px';
+export const paintingPhotoSizes = '(max-width: 720px) 89vw, (max-width: 1440px) 42vw, 610px';
 
 export const heroPhoto = photo('workshop-restored', 1026,
   text('Auto Ngjyrosje Naseri workshop', 'Punëtoria Auto Ngjyrosje Naseri'),

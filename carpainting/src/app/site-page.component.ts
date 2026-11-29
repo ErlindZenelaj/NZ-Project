@@ -10,6 +10,7 @@ import { PaintingPageComponent } from './painting-page.component';
 import {
   businessName, siteOrigin, sitePages, SiteLanguage, SitePage, workshopLocation, workshopMap, workshopPhone,
 } from './site-pages';
+import { heroPhoto, heroPhotoSizes, paintingPhotoSizes, servicePhotos, StudioPhoto } from './studio-photos';
 
 @Component({
   selector: 'app-site-page',
@@ -21,7 +22,11 @@ import {
     }
     <div id="home"><app-navbar [homeHref]="homeHref" [otherLanguageHref]="otherLanguageHref" /></div>
     @switch (page) {
-      @case ('home') { <app-home [homeHref]="homeHref" /> }
+      @case ('home') {
+        @defer (on immediate; hydrate on immediate) {
+          <app-home [homeHref]="homeHref" />
+        }
+      }
       @case ('paint') { <app-painting-page [language]="language" /> }
       @default {
         <main id="main-content" class="missing" tabindex="-1">
@@ -70,7 +75,24 @@ export class SitePageComponent {
     this.addLink('alternate', variants.en.path, 'en');
     this.addLink('alternate', variants.sq.path, 'x-default');
 
-    if (this.page === 'home') this.addBusinessSchema();
+    if (this.page === 'home') {
+      this.addImagePreload(heroPhoto, heroPhotoSizes);
+      this.addBusinessSchema();
+    } else {
+      this.addImagePreload(servicePhotos.paint, paintingPhotoSizes);
+    }
+  }
+
+  private addImagePreload(photo: StudioPhoto, sizes: string) {
+    const link = this.document.getElementById('page-photo-preload') ?? this.document.createElement('link');
+    link.id = 'page-photo-preload';
+    link.setAttribute('rel', 'preload');
+    link.setAttribute('as', 'image');
+    link.setAttribute('type', 'image/webp');
+    link.setAttribute('fetchpriority', 'high');
+    link.setAttribute('imagesrcset', photo.srcset);
+    link.setAttribute('imagesizes', sizes);
+    this.document.head.appendChild(link);
   }
 
   private addLink(rel: string, path: string, language?: string) {
