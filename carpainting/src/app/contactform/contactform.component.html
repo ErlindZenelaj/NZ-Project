@@ -1,78 +1,52 @@
-<div class="container-fluid" id="contact">
-  <div class="container contact-form">
-    <div class="row form-row">
-      <div class="col-lg-7 col-md-12">
-        <form (ngSubmit)="onSubmit()" [formGroup]="contactForm" action="javascript:void(0)" netlify>
-          <div class="card">
-            <span>{{ 'contact.contact_form' | translate }}</span>
-            <div class="input-container">
-              <i class="fa-regular fa-user"></i>
-              <input
-                [ngClass]="{ 'invalid-input': contactForm.get('name')?.invalid && contactForm.get('name')?.touched }"
-                formControlName="name" placeholder="{{'contact.name' | translate}}"
-                type="text">
-              <div class="border-animation"></div>
-              @if (contactForm.controls['name'].invalid && contactForm.controls['name'].touched) {
-                <small
-                  class="error-message">
-                {{ 'contact.error_1' | translate }}</small>
-              }
-            </div>
-            <div class="input-container">
-              <i class="fa-regular fa-envelope"></i>
-              <input
-                [ngClass]="{ 'invalid-input': contactForm.get('email')?.invalid && contactForm.get('email')?.touched }"
-                formControlName="email" placeholder="{{'contact.email' | translate}}"
-                type="email">
-              <div class="border-animation"></div>
-              @if (contactForm.get('email')?.hasError('required') && contactForm.get('email')?.touched) {
-                <small class="error-message">
-                  {{ 'contact.error_2' | translate }}
-                </small>
-              }
-              @if (!contactForm.get('email')?.hasError('required') && contactForm.get('email')?.hasError('pattern') && contactForm.get('email')?.touched) {
-                <small class="error-message">
-                  {{ 'contact.error_msg' | translate }}
-                </small>
-              }
-            </div>
-            <div class="input-container">
-              <i class="fa-solid fa-pencil special"></i>
-              <textarea
-                [ngClass]="{ 'invalid-input': contactForm.get('message')?.invalid && contactForm.get('message')?.touched }"
-                cols="30" formControlName="message"
-                id="" placeholder="{{'contact.description' | translate}}"
-              rows="10"></textarea>
-              <div class="border-animation special-s"></div>
-              @if (contactForm.controls['message'].invalid && contactForm.controls['message'].touched) {
-                <small
-                  class="error-message">
-                {{ 'contact.error_3' | translate }}</small>
-              }
-            </div>
-            <button [disabled]="isLoading" class="get-in-touch" type="submit">
-              @if (isLoading) {
-                <span aria-hidden="true" class="spinner-border spinner-border-sm" role="status"></span>
-              } @else {
-                {{ 'contact.button' | translate }}
-              }
-            </button>
-          </div>
-        </form>
+<section id="contact" class="inquiry" aria-labelledby="inquiry-title">
+  <div class="inquiry-layout">
+    <div class="inquiry-intro">
+      <h2 id="inquiry-title">{{ 'contact.quote_title' | translate }}</h2>
+      <p>{{ 'contact.quote_intro' | translate }}</p>
+    </div>
+    <form novalidate [attr.data-state]="state" (input)="clearFeedback()" (ngSubmit)="onSubmit()" [formGroup]="contactForm" [attr.aria-label]="'contact.contact_form' | translate">
+      <div class="fields">
+        <div class="field">
+          <label for="inquiry-name">{{ 'contact.name' | translate }}</label>
+          <input id="inquiry-name" name="name" formControlName="name" type="text" autocomplete="name" required
+            [readOnly]="state === 'sending'" [attr.aria-invalid]="invalid('name')" [attr.aria-describedby]="invalid('name') ? 'name-error' : null">
+          @if (invalid('name')) { <small id="name-error">{{ 'contact.error_1' | translate }}</small> }
+        </div>
+        <div class="field">
+          <label for="inquiry-email">{{ 'contact.email' | translate }}</label>
+          <input id="inquiry-email" [placeholder]="'contact.email_hint' | translate" name="email" formControlName="email" type="email" autocomplete="email" required
+            [readOnly]="state === 'sending'" [attr.aria-invalid]="invalid('email')" [attr.aria-describedby]="invalid('email') ? 'email-error' : null">
+          @if (invalid('email')) {
+            <small id="email-error">{{ (contactForm.controls.email.hasError('required') ? 'contact.error_2' : 'contact.error_msg') | translate }}</small>
+          }
+        </div>
       </div>
-
-      <div class="col-lg-5 col-md-12">
-        <iframe
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          crossorigin="anonymous"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1754.9997001482209!2d20.799478724352692!3d42.294304917394875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13539750df248c9b%3A0x1acce01f96e199d0!2sAuto%20Ngjyrosje%20Naseri!5e0!3m2!1sen!2s!4v1718047720348!5m2!1sen!2s"
-          title="Harta e lokacionit të Auto Ngjyrosje Naseri">
-        </iframe>
-
+      <div class="field">
+        <label for="inquiry-message">{{ 'contact.message' | translate }}</label>
+        <textarea id="inquiry-message" name="message" formControlName="message" rows="4" required
+          [readOnly]="state === 'sending'" [attr.aria-invalid]="invalid('message')" [attr.aria-describedby]="invalid('message') ? 'message-error message-example' : 'message-example'"></textarea>
+        @if (invalid('message')) { <small id="message-error">{{ 'contact.error_3' | translate }}</small> }
+        <p id="message-example" class="field-hint">{{ 'contact.message_hint' | translate }}</p>
       </div>
-
+      <button class="submit" type="submit" [attr.aria-disabled]="state === 'sending'">
+        {{ (state === 'sending' ? 'contact.sending' : 'contact.send') | translate }}
+      </button>
+      <p role="status" aria-live="polite" aria-atomic="true" class="feedback" [class.sr-only]="state === 'sending'">
+        @switch (state) {
+          @case ('sending') { {{ 'contact.sending' | translate }} }
+          @case ('failure') { {{ 'contact.send_failed' | translate }} }
+        }
+      </p>
+    </form>
+    <dialog #successDialog class="success-dialog" aria-labelledby="inquiry-success-title">
+      <h2 id="inquiry-success-title">{{ 'contact.email_sent_title' | translate }}</h2>
+      <button type="button" class="success-close" autofocus (click)="successDialog.close()">
+        {{ 'contact.confirm_button' | translate }}
+      </button>
+    </dialog>
+    <div class="inquiry-help">
+      <iframe id="studio-map" width="480" height="240" loading="lazy" referrerpolicy="no-referrer" [title]="'contact.map_title' | translate"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1754.9997001482209!2d20.799478724352692!3d42.294304917394875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13539750df248c9b%3A0x1acce01f96e199d0!2sAuto%20Ngjyrosje%20Naseri!5e1!3m2!1sen!2s!4v1718047720348!5m2!1sen!2s"></iframe>
     </div>
   </div>
-</div>
+</section>

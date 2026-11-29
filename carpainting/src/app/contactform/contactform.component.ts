@@ -1,62 +1,23 @@
-import {Component} from '@angular/core';
-import {NgClass } from "@angular/common";
-import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
-import emailjs from '@emailjs/browser';
-import Swal from 'sweetalert2';
+import { Component } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
+import { Inquiry, InquiryForm } from './inquiry-form';
 
 @Component({
   selector: 'app-contactform',
-  imports: [
-    ReactiveFormsModule,
-    FormsModule,
-    NgClass,
-    TranslateModule,
-],
-  templateUrl: './contactform.component.html',
   standalone: true,
-  styleUrl: './contactform.component.scss'
+  imports: [ReactiveFormsModule, TranslateModule],
+  templateUrl: './contactform.component.html',
+  styleUrl: './contactform.component.scss',
 })
-export class ContactformComponent {
-  contactForm: FormGroup;
-  isLoading = false;
-
-  constructor(private fb: FormBuilder, private translate: TranslateService) {
-    const emailPattern = /^[-!#$%&'*+/=?^_`{|}~A-Za-z0-9]+(?:\.[-!#$%&'*+/=?^_`{|}~A-Za-z0-9]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]/;
-    this.contactForm = this.fb.group({
-      name: ['', Validators.required],
-      email: ['', [Validators.required, Validators.pattern(emailPattern), Validators.email]],
-      message: ['', Validators.required]
+export class ContactformComponent extends InquiryForm {
+  protected async deliver(inquiry: Inquiry): Promise<void> {
+    const { default: emailjs } = await import('@emailjs/browser');
+    emailjs.init('Ssw4lLEsP4LSAEYBC');
+    await emailjs.send("service_ye8us49", "template_lbipmq1", {
+      name: inquiry.name,
+      email: inquiry.email,
+      message: inquiry.message,
     });
   }
-
-
-  async onSubmit() {
-    if (this.contactForm.valid) {
-      this.isLoading = true;
-      emailjs.init('Ssw4lLEsP4LSAEYBC');
-
-      try {
-        const response = await emailjs.send("service_ye8us49", "template_lbipmq1", {
-          name: this.contactForm.value.name,
-          email: this.contactForm.value.email,
-          message: this.contactForm.value.message,
-        });
-
-        Swal.fire({
-          icon: 'success',
-          title: this.translate.instant('contact.email_sent_title'),
-          confirmButtonText: this.translate.instant('contact.confirm_button'),
-        });
-      } catch (error) {
-      } finally {
-        this.isLoading = false;
-        this.contactForm.reset();
-      }
-    } else {
-      this.contactForm.markAllAsTouched();
-    }
-  }
-
-
 }

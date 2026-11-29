@@ -1,0 +1,41 @@
+<div class="scene" [class.panel]="panel">
+  <div #viewport class="viewport" tabindex="-1" [attr.aria-label]="description">
+    <div class="floor" aria-hidden="true"></div>
+    <img [src]="poster" [attr.srcset]="sources" [attr.sizes]="panel ? '(min-width: 800px) 50vw, 94vw' : '(max-width: 700px) 100vw, 61vw'"
+      [alt]="description" width="1280" height="640" [attr.loading]="panel ? 'lazy' : 'eager'" [attr.fetchpriority]="panel ? 'low' : 'high'"
+      [attr.aria-hidden]="mode() === 'ready'" [class.covered]="mode() === 'ready'"/>
+    <canvas #canvas [class.active]="mode() === 'ready'" [attr.tabindex]="mode() === 'ready' ? 0 : -1"
+      [attr.aria-hidden]="mode() !== 'ready'" role="slider" aria-valuemin="0" aria-valuemax="359"
+      [attr.aria-valuenow]="degrees()" [attr.aria-valuetext]="degrees() + '°'"
+      [attr.aria-label]="english ? 'Rotate the 3D illustration' : 'Rrotullo ilustrimin 3D'"
+      (keydown)="key($event)" (pointerdown)="pointerDown($event)" (pointermove)="pointerMove($event)"
+      (pointerup)="pointerEnd()" (pointercancel)="pointerEnd()" (lostpointercapture)="pointerEnd()"
+      (webglcontextlost)="unavailable()"></canvas>
+  </div>
+  <div class="controls">
+    @if (mode() === 'ready') {
+      <button class="step" type="button" (click)="turn(-0.26)" [attr.aria-label]="english ? 'Rotate left' : 'Rrotullo majtas'">‹</button>
+      <button type="button" (click)="staticView()">{{english ? 'Static view' : 'Pamje statike'}}</button>
+      <button class="step" type="button" (click)="turn(0.26)" [attr.aria-label]="english ? 'Rotate right' : 'Rrotullo djathtas'">›</button>
+    } @else if (mode() === 'static') {
+      <button #explore type="button" (click)="activate(true)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+        {{english ? 'Explore in 3D' : 'Eksploro në 3D'}}
+      </button>
+    }
+    <span class="status" role="status">
+      @if (mode() === 'loading') { {{english ? 'Loading 3D…' : 'Po ngarkohet 3D…'}} }
+      @if (mode() === 'unavailable') { {{english ? 'Static preview' : 'Pamje statike'}} }
+    </span>
+  </div>
+  @if (panel) {
+    <div class="swatches" role="group" [attr.aria-label]="english ? 'Illustrative paint finishes' : 'Përfundime ilustruese të bojës'">
+      <span class="finish-label">{{english ? 'Select a finish' : 'Zgjidh një përfundim'}}</span>
+      @for (option of swatches; track option.id) {
+        <button type="button" (click)="choose(option.id)" [attr.aria-pressed]="finish() === option.id">
+          <span class="chip" [style.background-color]="option.color" aria-hidden="true"></span>{{english ? option.en : option.al}}
+        </button>
+      }
+    </div>
+  }
+</div>

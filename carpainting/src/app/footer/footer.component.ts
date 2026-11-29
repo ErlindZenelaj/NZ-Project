@@ -1,32 +1,19 @@
-import { Component } from '@angular/core';
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
-
+import { workshopLocation, workshopMap, workshopPhone, workshopPhoneLabel } from '../site-pages';
+import { Component, input } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-footer',
-  imports: [
-    TranslateModule
-],
-  templateUrl: './footer.component.html',
   standalone: true,
-  styleUrl: './footer.component.scss'
+  imports: [TranslateModule],
+  templateUrl: './footer.component.html',
+  styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
-  links = ['Home', 'Work', 'Contact', 'Gallery'];
-
-  constructor(public translateService: TranslateService) {
-    this.translateService.setDefaultLang('en');
-    this.translateService.use('en');
-  }
-
-  scrollTo(link: string): void {
-    const el = document.getElementById(link.toLowerCase());
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  }
-
-  getTranslatedLink(link: string): string {
-    return this.translateService.instant(`navbar.${link}`);
-  }
+  readonly homeHref = input('/');
+  readonly workshopLocation = workshopLocation;
+  readonly workshopMap = workshopMap;
+  readonly workshopPhone = workshopPhone;
+  readonly workshopPhoneLabel = workshopPhoneLabel;
+  readonly links = ['Home', 'Work', 'Gallery', 'Contact'];
 }

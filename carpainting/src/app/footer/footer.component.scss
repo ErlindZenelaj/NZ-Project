@@ -1,162 +1,43 @@
-@use "sass:color";
-@use "../../styles/breakpoints" as bp;
-@use "../../styles/colors" as c;
+:host { display: block; }
 
+footer {
+  background: var(--bg); color: var(--text);
+  padding: clamp(3rem, 6vw, 6rem) 0 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.footer-inner { width: min(100%, 1600px); padding-inline: var(--gutter); margin-inline: auto; }
+.footer-grid { display: grid; grid-template-columns: 1.35fr 1.1fr .7fr .7fr; gap: clamp(1.5rem, 4vw, 4rem); }
+.footer-grid > * { min-width: 0; }
+h2 { font: 600 1.5rem/1.2 'Barlow Condensed', sans-serif; margin: 0 0 .7rem; }
+address { display: grid; justify-items: start; gap: 0; font-style: normal; }
+address > span { display: block; padding-block: .5rem; color: var(--muted); }
 a {
-  transition: .3s all ease;
-  &, &:hover {
-    text-decoration: none!important;
-  }
+  color: var(--text); text-decoration: none; display: block; width: fit-content;
+  max-width: 100%; overflow-wrap: anywhere; padding-block: .5rem; line-height: 1.5;
 }
-.content {
-  height: 70vh;
+a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
 }
-
-.container-fluid{
-  margin-top: 40px;
-  padding: 0;
-
-
-  // Footer 4
-  .footer-14398 {
-    padding-top: 64px;
-    padding-bottom: 10px;
-    background: #000;
-    color: #777;
-    @include bp.tablet-view{
-      padding: 64px 12px 10px 12px;
-    }
-    .container{
-      max-width: 1200px;
-    }
-    .footer-site-logo {
-      color: c.$white-color;
-      font-size: 26px;
-      font-weight: bold;
-      margin-bottom: 30px;
-      display: block;
-    }
-    .text{
-      color: #D6D6D6;
-      font-size: 17px;
-      line-height: 28.22px;
-    }
-    h1 {
-      font-family: "Barlow Condensed", sans-serif;
-      color: c.$white-color;
-      font-size: 21px;
-      font-weight: 600;
-      line-height: 21px;
-      margin-bottom: 20px;
-      text-transform: uppercase;
-
-    }
-    .links {
-      font-family: DM, sans-serif;
-      li {
-        font-size: 17px;
-        margin-bottom: 10px;
-        color: #D6D6D6;
-        text-transform: uppercase;
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        &:hover {
-          color: c.$white-color;
-        }
-        a {
-          color: #D6D6D6;
-          text-transform: uppercase;
-          display: flex;
-          gap: 10px;
-          align-items: center;
-          &:hover {
-            color: c.$white-color;
-          }
-        }
-      }
-    }
-    .link-menu {
-      li {
-        display: inline-block;
-        a {
-          color: c.$white-color;
-          display: inline-block;
-          padding: 10px;
-        }
-      }
-      &.nav-left {
-        li {
-          &:first-child {
-            a {
-              padding-left: 0;
-            }
-          }
-        }
-      }
-      &.nav-right {
-        li {
-          &:last-child {
-            a {
-              padding-left: 0;
-            }
-          }
-        }
-      }
-    }
-    .line {
-      border-top: 1px solid rgba(c.$white-color, .2);
-    }
+.social-link svg { flex: 0 0 18px; color: var(--accent); }
+.wordmark { padding: 0; }
+.wordmark img { display: block; width: 68px; height: auto; }
+.brand-block p { margin: 1rem 0 0; color: var(--muted); line-height: 1.6; max-width: 32ch; }
+.rights { border-top: 1px solid var(--line); margin: 2.5rem 0 0; padding-top: 1.25rem; color: var(--muted); font-size: .875rem; }
+@media (max-width: 60rem) { .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 50rem) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
 
-  .copyright{
-    li{
-      color: #D6D6D6;
-      font-size: 16px;
-      line-height: 29.88px;
-      font-family: DM, sans-serif;
-
-    }
+  .footer-grid > * + * {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
   }
 
-  // footer 5
-  .footer-59391 {
-    border-top: 1px solid #efefef;
-    background-color: c.$white-color;
-    padding: 4rem 0;
-    .site-logo {
-      a {
-        font-size: 30px;
-        color: #3e64ff;
-        font-weight: 900;
-      }
-    }
-
-    .social {
-      li {
-        display: inline-block;
-        position: relative;
-        a {
-          position: relative;
-          width: 40px;
-          height: 40px;
-          border-radius: 50%;
-          display: inline-block;
-          margin: 0;
-          padding: 0;
-          background-color: color.adjust(#ccc, $lightness: 10%);
-          color: color.adjust(#ccc, $lightness: -60%);
-          > span {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-          }
-          &:hover {
-            color: #3e64ff;
-          }
-        }
-      }
-    }
-  }
+  .rights { margin-top: 1.5rem; }
 }

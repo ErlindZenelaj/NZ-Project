@@ -1,35 +1,29 @@
-import { ApplicationConfig, importProvidersFrom } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
-import {HttpClient, HttpClientModule, provideHttpClient, withFetch} from '@angular/common/http';
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import { ApplicationConfig, importProvidersFrom, inject, provideAppInitializer, provideZoneChangeDetection } from '@angular/core';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideRouter } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import al from '../assets/i18n/al.json';
+import en from '../assets/i18n/en.json';
+import { routes } from './app.routes';
 
-
-export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http);
+function initializeLanguage() {
+  const translation = inject(TranslateService);
+  translation.setTranslation('al', al);
+  translation.setTranslation('en', en);
+  translation.setDefaultLang('al');
+  return translation.use('al');
 }
-
-export const provideTranslation = () => ({
-  defaultLanguage: 'al',
-  loader: {
-    provide: TranslateLoader,
-    useFactory: HttpLoaderFactory,
-    deps: [HttpClient],
-  },
-});
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideZoneChangeDetection(),
     provideRouter(routes),
-    provideClientHydration(),
+    provideClientHydration(withEventReplay()),
     provideHttpClient(withFetch()),
     provideAnimations(),
-    importProvidersFrom([
-      HttpClientModule,
-      TranslateModule.forRoot(provideTranslation()),
-    ]),
+    importProvidersFrom(TranslateModule.forRoot()),
+    provideAppInitializer(initializeLanguage),
   ]
 };

@@ -1,39 +1,68 @@
-import {Component} from '@angular/core';
-import {NgOptimizedImage } from "@angular/common";
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
-import {FormsModule} from "@angular/forms";
+import { afterNextRender, ChangeDetectorRef, Component, ElementRef, HostListener, inject, input } from '@angular/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-navbar',
-  imports: [
-    NgOptimizedImage,
-    TranslateModule,
-    FormsModule,
-],
-  templateUrl: './navbar.component.html',
   standalone: true,
+  imports: [TranslateModule],
+  templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
-  links = ['Home', 'Work', 'Contact', 'Gallery'];
-  selectedLanguage: string = 'AL';
-  isEnglish: boolean = false;
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  constructor(public translateService: TranslateService) {
-    this.translateService.setDefaultLang('al');
-    this.translateService.use('al');
+  readonly language = inject(TranslateService);
+  readonly homeHref = input('/');
+  readonly otherLanguageHref = input('/en/');
+  readonly links = ['Home', 'Work', 'Gallery', 'Contact'];
+  menuOpen = false;
+  light = true;
+
+  constructor() {
+    afterNextRender(() => {
+      try {
+        this.light = localStorage.getItem('naseri-theme') !== 'dark';
+      } catch { /* Browser storage may be unavailable. */ }
+      this.applyTheme();
+      this.changeDetector.markForCheck();
+    });
   }
 
-  getTranslatedLink(link: string): string {
-    return this.translateService.instant(`navbar.${link}`);
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
   }
 
-
-  toggleLanguage() {
-    this.isEnglish = !this.isEnglish;
-    const lang = this.isEnglish ? 'en' : 'al';
-    this.translateService.use(lang);
-    this.selectedLanguage = this.isEnglish ? 'EN' : 'AL';
+  @HostListener('document:click', ['$event'])
+  dismissOutside(event: MouseEvent) {
+    if (this.menuOpen && event.target instanceof Node && !this.host.nativeElement.contains(event.target)) {
+      this.dismissMenu();
+    }
   }
 
+  dismissMenu() {
+    this.menuOpen = false;
+  }
+
+  toggleTheme() {
+    this.light = !this.light;
+    this.applyTheme();
+    this.save('theme', this.light ? 'light' : 'dark');
+  }
+
+  @HostListener('document:keydown.escape')
+  closeMenu() {
+    if (this.menuOpen) {
+      this.menuOpen = false;
+      document.getElementById('menu-toggle')?.focus();
+    }
+  }
+
+  private applyTheme() {
+    document.documentElement.dataset['theme'] = this.light ? 'light' : 'dark';
+  }
+
+  private save(key: string, value: string) {
+    try { localStorage.setItem('naseri-' + key, value); } catch { /* Optional persistence. */ }
+  }
 }

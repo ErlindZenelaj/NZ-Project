@@ -1,183 +1,114 @@
-<app-navbar></app-navbar>
-
-<app-slider></app-slider>
-
-
-<div class="container-fluid custom-field" id="work">
-  <div class="container c-custom">
-    <div class="text">
-      <h3>{{ 'home.welcome' | translate }}</h3>
-      <h1>{{ 'home.heading' | translate }}</h1>
-    </div>
-
-    <div class="comparison-slider-wrapper">
-      <div class="comparison-slider">
-        <div [innerHTML]="'home.overlay_after' | translate" class="overlay"></div>
-        <img alt="After Image" height="660" ngSrc="/assets/images/before-after/before2.webp" width="1290">
-        <div class="resize">
-          <div [innerHTML]="'home.overlay_before' | translate" class="overlay"></div>
-          <img alt="Before Image" class="before-img" src="/assets/images/before-after/before1.webp">
+<main id="main-content" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="kicker"><span></span>{{ 'studio.specialty' | translate }}</p>
+        <h1 id="hero-title">{{ 'studio.line1' | translate }}<br><em>{{ 'studio.line2' | translate }}</em></h1>
+        <p class="intro">{{ 'studio.intro' | translate }}</p>
+        <a class="hero-directions" [href]="directions">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          {{ 'studio.directions' | translate }}
+        </a>
+        <div class="actions">
+          <a [href]="homeHref() + '#contact'" class="primary">{{ 'studio.quote' | translate }}</a>
+          <a [href]="homeHref() + '#work'" class="secondary">
+            {{ 'studio.viewWork' | translate }}
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>
+          </a>
         </div>
-        <div class="divider"></div>
+      </div>
+      <div class="hero-stage">
+        <img [src]="heroPhoto.src" [attr.srcset]="heroPhoto.srcset"
+             sizes="(max-width: 700px) 100vw, 61vw"
+             [width]="heroPhoto.width" [height]="heroPhoto.height"
+             [alt]="heroPhoto.alt[lang]" fetchpriority="high">
       </div>
     </div>
+  </section>
 
+  <section id="work" class="section work" aria-labelledby="service-title">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="kicker"><span></span>{{ 'studio.workshop' | translate }}</p><h2 id="service-title">{{ 'studio.services' | translate }}</h2></div>
+        <p>{{ 'studio.serviceIntro' | translate }}</p></div>
+      <div class="service-grid">
+        @for (s of services; track s.key) {
+          <article class="service" [id]="'service-' + s.key">
+            <img [src]="s.photo.src" [attr.srcset]="s.photo.srcset" sizes="(max-width: 700px) 90vw, 30vw" [width]="s.photo.width" [height]="s.photo.height" [alt]="s.photo.alt[lang]" loading="lazy" decoding="async">
+            <h3>{{s.title | translate}}</h3><p>{{'studio.' + s.key | translate}}</p>
+            @if (s.key === 'paint') {
+              <a class="service-link" [href]="paintingPages[lang].path">{{ 'studio.paintDetails' | translate }}</a>
+            }
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (pairs[pairIndex]; as pair) {
+    <section id="comparison" class="comparison-block" aria-labelledby="comparison-title"><div class="wrap comparison-layout">
+      <div class="compare-copy"><p class="kicker"><span></span>{{ 'studio.result' | translate }}</p><h2 id="comparison-title">{{ 'studio.compare' | translate }}</h2>
+        <p>{{ 'studio.comparisonIntro' | translate }}</p>
+        <ul class="comparison-projects">
+          @for (project of pairs; track project.title.en) {
+            <li>
+              <strong>{{ project.title[lang] }}</strong>
+              <p>{{ project.description[lang] }}</p>
+              <a class="secondary" [href]="homeHref() + project.serviceHref">
+                {{ project.service[lang] }}
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></svg>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+      <figure>
+        @if (pairs.length > 1) {
+          <div class="pair-options" role="group" [attr.aria-label]="'studio.comparisonPicker' | translate">
+            @for (option of pairs; track option.title.en) {
+              <button type="button" [attr.aria-pressed]="pairIndex === $index" aria-controls="comparison-photos" (click)="selectPair($index)">
+                {{ option.selectorLabel[lang] }}
+              </button>
+            }
+          </div>
+        }
+        <div id="comparison-photos" class="compare-frame" [style.--split]="split + '%'">
+          <img [src]="pair.after.src" [attr.srcset]="pair.after.srcset" sizes="(max-width: 760px) 90vw, 55vw" [width]="pair.after.width" [height]="pair.after.height" [alt]="pair.after.alt[lang]" loading="lazy">
+          <img class="before-image" [src]="pair.before.src" [attr.srcset]="pair.before.srcset" sizes="(max-width: 760px) 90vw, 55vw" [width]="pair.before.width" [height]="pair.before.height" [alt]="pair.before.alt[lang]" loading="lazy">
+          <span class="compare-label left">{{'studio.before' | translate}}</span><span class="compare-label right">{{'studio.after' | translate}}</span>
+          <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+          <input type="range" min="0" max="100" [value]="split" (input)="split=+$any($event.target).value" [attr.aria-label]="'studio.compare' | translate" [attr.aria-valuetext]="split + '% ' + ('studio.before' | translate)">
+        </div>
+        <figcaption>{{pair.title[lang]}} <span>{{'studio.drag' | translate}}</span></figcaption>
+      </figure>
+    </div></section>
+  }
+
+  <section class="section finishes"><div class="wrap finish-layout">
+    <div class="section-heading"><div><p class="kicker"><span></span>{{'studio.materials' | translate}}</p><h2>{{'studio.finishes' | translate}}</h2></div><p>{{'studio.finishIntro' | translate}}</p></div>
+    <app-studio-scene kind="panel" [english]="lang === 'en'"></app-studio-scene>
+  </div></section>
+
+  <section id="gallery" class="section gallery"><div class="wrap">
+    <div class="section-heading"><div><p class="kicker"><span></span>{{'navbar.Gallery' | translate}}</p><h2>{{'studio.projects' | translate}}</h2></div><p>{{'studio.galleryIntro' | translate}}</p></div>
+    <div class="photo-grid">
+      @for (p of gallery; track p.src; let i=$index) {
+        <button #photoButton type="button" (click)="openPhoto(i,photoButton)" class="photo" [attr.aria-label]="('studio.openPhoto' | translate) + ' — ' + p.alt[lang]">
+          <img [src]="p.src" [attr.srcset]="p.srcset" sizes="(max-width: 650px) 90vw, 46vw" [width]="p.width" [height]="p.height" [alt]="p.alt[lang]" loading="lazy" decoding="async">
+          <span class="photo-caption">{{p.caption[lang]}} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+        </button>
+      }
+    </div>
+  </div></section>
+  <app-contactform></app-contactform>
+</main>
+<dialog #viewer aria-labelledby="viewer-caption" (close)="restoreFocus()" (click)="$event.target === viewer && closePhoto()" (keydown.arrowleft)="$event.preventDefault();movePhoto(-1)" (keydown.arrowright)="$event.preventDefault();movePhoto(1)">
+  <div class="viewer-inner">
+    <button #viewerClose type="button" class="close" (click)="closePhoto()" [attr.aria-label]="'studio.close' | translate">×</button>
+    @if (viewing && gallery[activePhoto]; as p) {
+      <img [src]="p.src" [attr.srcset]="p.srcset" sizes="90vw" [width]="p.width" [height]="p.height" [alt]="p.alt[lang]">
+      <div class="viewer-bar"><div aria-live="polite"><p id="viewer-caption">{{p.caption[lang]}}</p><small>{{activePhoto + 1}} / {{gallery.length}}</small></div>
+        <button type="button" (click)="movePhoto(-1)" [attr.aria-label]="'studio.prev' | translate">‹</button>
+        <button type="button" (click)="movePhoto(1)" [attr.aria-label]="'studio.next' | translate">›</button></div>
+    }
   </div>
-</div>
-
-
-<div class="container c-custom-two">
-  <div class="row">
-    <div class="col-lg-7 col-md-12 col-12">
-      <div class="left-side">
-        <div class="row">
-          <div class="col-lg-6 col-md-6 col-6 left">
-            <img alt="Painting" src="assets/images/painting.webp">
-          </div>
-          <div class="col-lg-6 col-md-6 col-6 right">
-            <img alt="Painting1" class="second-img" src="assets/images/painting1.webp">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="col-lg-5 col-md-12 col-12">
-      <div class="card-body">
-        <h1>{{ 'home.fix_it' | translate }}</h1>
-        <h2>{{ 'home.heading_fix' | translate }}</h2>
-        <p>{{ 'home.heading_paragraph' | translate }}</p>
-      </div>
-      <ul class="features-list">
-        <li><i class="fas fa-check checkmark"></i> {{ 'home.features_list_1' | translate }}</li>
-        <li><i class="fas fa-check checkmark"></i> {{ 'home.features_list_2' | translate }}</li>
-        <li><i class="fas fa-check checkmark"></i> {{ 'home.features_list_3' | translate }}</li>
-      </ul>
-
-
-      <div class="phone-numbers">
-        <div class="info-number">
-          <img alt="ipko-icon" src="/assets/images/ipko-icon.svg">
-          <p>+383 49 491 331</p>
-        </div>
-
-        <div class="info-number">
-          <img alt="vala-icon" src="/assets/images/vala-icon.webp">
-          <p>+383 44 102 372</p>
-        </div>
-      </div>
-      <button (click)="scrollToContactForm()" class="book-now">{{ 'home.book_now' | translate }}</button>
-    </div>
-  </div>
-</div>
-
-
-<app-contactform></app-contactform>
-
-
-<div class="container gallery" id="gallery">
-  <ul class="navbar-nav mb-2">
-    <li (click)="setLayout('layout1')" class="nav-item">
-      <button [class.active]="currentLayout === 'layout1'"
-        class="nav-link">{{ 'painting.layout_1.paint' | translate }}
-      </button>
-    </li>
-    <li (click)="setLayout('layout2')" class="nav-item">
-      <button [class.active]="currentLayout === 'layout2'"
-        class="nav-link">{{ 'painting.layout_2.paint' | translate }}
-      </button>
-    </li>
-    <li (click)="setLayout('layout3')" class="nav-item">
-      <button [class.active]="currentLayout === 'layout3'"
-        class="nav-link">{{ 'painting.layout_3.paint' | translate }}
-      </button>
-    </li>
-  </ul>
-
-  <!-- Layout 1 -->
-  @if (currentLayout === 'layout1') {
-    <div [ngClass]="{'fade-in': showFadeIn}" class="all">
-      <div class="col-lg-6 col-md-6 col-12">
-        <div (mouseleave)="onMouseLeave('desc1')" (mousemove)="onMouseMove($event, 'desc1')" class="image-container">
-          <img alt="car-painting" data-text="Image 1" src="../../assets/images/gallery-first-image.webp">
-          <div class="overlay" id="desc1">{{ 'painting.layout_1.img_1' | translate }}</div>
-        </div>
-      </div>
-      <div class="col-lg-3 col-md-6 col-12">
-        <div (mouseleave)="onMouseLeave('desc2')" (mousemove)="onMouseMove($event, 'desc2')" class="image-container">
-          <img alt="car-painting" src="assets/images/gallery-second-image.webp">
-          <div class="overlay" id="desc2">{{ 'painting.layout_1.img_2' | translate }}</div>
-        </div>
-      </div>
-      <div class="col-lg-3 col-md-12 col-12">
-        <div class="row right-side">
-          <div class="col-md-12">
-            <div (mouseleave)="onMouseLeave('desc3')" (mousemove)="onMouseMove($event, 'desc3')" class="image-container">
-              <img alt="car-painting" src="assets/images/gallery-third-image.webp">
-              <div class="overlay" id="desc3">{{ 'painting.layout_1.img_3' | translate }}</div>
-            </div>
-          </div>
-          <div class="col-md-12 col-12 special">
-            <div (mouseleave)="onMouseLeave('desc4')" (mousemove)="onMouseMove($event, 'desc4')" class="image-container">
-              <img alt="car-painting" src="assets/images/gallery-fourth-image.webp">
-              <div class="overlay" id="desc4">{{ 'painting.layout_1.img_4' | translate }}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  }
-
-  <!-- Layout 2 -->
-  @if (currentLayout === 'layout2') {
-    <div [ngClass]="{'fade-in': showFadeIn}" class="all">
-      <div class="col-lg-6 col-md-12 col-12">
-        <div (mouseleave)="onMouseLeave('desc5')" (mousemove)="onMouseMove($event, 'desc5')" class="image-container">
-          <img alt="car-polishing" src="../../assets/images/galleryThird-third.webp">
-          <div class="overlay" id="desc5">{{ 'painting.layout_2.img_1' | translate }}</div>
-        </div>
-      </div>
-      <div class="col-lg-6 col-md-12 col-12">
-        <div class="row right-side-second">
-          <div class="col-lg-12 col-md-6">
-            <div (mouseleave)="onMouseLeave('desc6')" (mousemove)="onMouseMove($event, 'desc6')" class="image-container">
-              <img alt="car-polishing" src="assets/images/galleryThird-first.webp">
-              <div class="overlay" id="desc6">{{ 'painting.layout_2.img_2' | translate }}</div>
-            </div>
-          </div>
-          <div class="col-lg-12 col-md-6 col-12 special">
-            <div (mouseleave)="onMouseLeave('desc7')" (mousemove)="onMouseMove($event, 'desc7')" class="image-container">
-              <img alt="car-polishing" src="assets/images/galleryThird-second.webp">
-              <div class="overlay" id="desc7">{{ 'painting.layout_2.img_3' | translate }}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  }
-
-  <!-- Layout 3 -->
-  @if (currentLayout === 'layout3') {
-    <div [ngClass]="{'fade-in': showFadeIn}" class="all">
-      <div class="col-lg-4 col-md-6 col-12">
-        <div (mouseleave)="onMouseLeave('desc8')" (mousemove)="onMouseMove($event, 'desc8')" class="image-container">
-          <img alt="car-repair" src="assets/images/gallerySecond-first.webp">
-          <div class="overlay" id="desc8">{{ 'painting.layout_3.img_1' | translate }}</div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6 col-12">
-        <div (mouseleave)="onMouseLeave('desc9')" (mousemove)="onMouseMove($event, 'desc9')" class="image-container">
-          <img alt="car-repair" src="assets/images/gallerySecond-second.webp">
-          <div class="overlay" id="desc9">{{ 'painting.layout_3.img_2' | translate }}</div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-12 col-12 ">
-        <div (mouseleave)="onMouseLeave('desc10')" (mousemove)="onMouseMove($event, 'desc10')" class="image-container">
-          <img alt="car-repair" src="assets/images/gallerySecond-third.webp">
-          <div class="overlay" id="desc10">{{ 'painting.layout_3.img_3' | translate }}</div>
-        </div>
-      </div>
-    </div>
-  }
-</div>
-
-
-<app-footer></app-footer>
+</dialog>
