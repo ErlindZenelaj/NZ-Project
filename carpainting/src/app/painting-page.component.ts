@@ -44,33 +44,35 @@ const copy = {
         <figure>
           <img [src]="photo.src" [attr.srcset]="photo.srcset" [sizes]="photoSizes"
                [width]="photo.width" [height]="photo.height" [alt]="photo.alt[language()]" fetchpriority="high">
-          <figcaption>{{ photo.caption[language()] }}</figcaption>
+          <figcaption class="scroll-reveal">{{ photo.caption[language()] }}</figcaption>
         </figure>
       </div>
       <div class="details">
-        <section><h2>{{ content.partial }}</h2><p>{{ content.partialBody }}</p></section>
-        <section><h2>{{ content.full }}</h2><p>{{ content.fullBody }}</p></section>
-        <section><h2>{{ content.quote }}</h2><p>{{ content.quoteBody }}</p></section>
+        <section class="scroll-reveal"><h2>{{ content.partial }}</h2><p>{{ content.partialBody }}</p></section>
+        <section class="scroll-reveal"><h2>{{ content.full }}</h2><p>{{ content.fullBody }}</p></section>
+        <section class="scroll-reveal"><h2>{{ content.quote }}</h2><p>{{ content.quoteBody }}</p></section>
       </div>
-      <div class="links">
+      <div class="links scroll-reveal">
         <a [href]="homeHref + '#gallery'">{{ content.gallery }}</a>
         <a [href]="directions">{{ content.directions }}</a>
       </div>
     </main>
   `,
   styles: [`
-    .painting { max-width: 1440px; margin: auto; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
-    .lead { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
-    h1 { font-size: clamp(3.5rem, 7vw, 6rem); }
+    .painting { max-width: 1600px; margin: auto; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
+    .lead { display: grid; grid-template-columns: .8fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+    h1 { font-size: clamp(3.25rem, 7vw, 7rem); color: var(--accent); letter-spacing: -.025em; }
     h2 { font-size: 2rem; }
     .painting p { max-width: 58ch; color: var(--muted); margin-top: 1rem; }
-    .quote { display: inline-block; margin-top: 1.4rem; padding: .75rem 1.2rem; background: var(--button); color: var(--button-ink); text-decoration: none; border-radius: 3px; font-weight: 700; }
-    img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .quote { display: inline-block; margin-top: 1.4rem; padding: .75rem 1.2rem; background: var(--button); color: var(--button-ink); text-decoration: none; border-radius: 0; font-weight: 700; }
+    img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+    .quote:focus-visible { box-shadow: inset 0 -3px currentColor; }
     figcaption { color: var(--muted); padding-top: .5rem; font-size: .875rem; }
-    .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin-top: 3rem; }
-    .details section { padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .details { margin-top: clamp(2rem, 5vw, 5rem); border-bottom: 1px solid var(--line); }
+    .details section { display: grid; grid-template-columns: .8fr 1fr; gap: clamp(2rem, 5vw, 5rem); padding-block: 1.6rem; border-top: 1px solid var(--line); }
+    .details p { margin-top: 0; }
     .links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2rem; color: var(--accent); }
-    @media (max-width: 720px) { .lead, .details { grid-template-columns: 1fr; } }
+    @media (max-width: 800px) { .lead, .details section { grid-template-columns: 1fr; } .details section { gap: .6rem; } }
   `],
 })
 export class PaintingPageComponent {

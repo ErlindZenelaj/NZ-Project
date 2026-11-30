@@ -1,7 +1,10 @@
 <div class="scene" [class.panel]="panel">
   <div #viewport class="viewport" tabindex="-1" [attr.aria-label]="description">
     <div class="floor" aria-hidden="true"></div>
-    <img [src]="poster" [attr.srcset]="sources" [attr.sizes]="panel ? '(min-width: 800px) 50vw, 94vw' : '(max-width: 700px) 100vw, 61vw'"
+    @if (panel && mode() !== 'ready') {
+      <div class="reflection" aria-hidden="true" [style.mask-image]="'url(' + poster + ')'"></div>
+    }
+    <img [src]="poster" [attr.srcset]="sources" [attr.sizes]="panel ? '(max-width: 800px) 92vw, (max-width: 1600px) 55vw, 880px' : '(max-width: 700px) 100vw, 61vw'"
       [alt]="description" width="1280" height="640" [attr.loading]="panel ? 'lazy' : 'eager'" [attr.fetchpriority]="panel ? 'low' : 'high'"
       [attr.aria-hidden]="mode() === 'ready'" [class.covered]="mode() === 'ready'"/>
     <canvas #canvas [class.active]="mode() === 'ready'" [attr.tabindex]="mode() === 'ready' ? 0 : -1"
@@ -29,6 +32,11 @@
     </span>
   </div>
   @if (panel) {
+    <div class="static-finishes">
+      @for (option of swatches; track option.id) {
+        <a [href]="'assets/studio/panel-' + option.id + '-768.webp'">{{ english ? option.en : option.al }}</a>
+      }
+    </div>
     <div class="swatches" role="group" [attr.aria-label]="english ? 'Illustrative paint finishes' : 'Përfundime ilustruese të bojës'">
       <span class="finish-label">{{english ? 'Select a finish' : 'Zgjidh një përfundim'}}</span>
       @for (option of swatches; track option.id) {

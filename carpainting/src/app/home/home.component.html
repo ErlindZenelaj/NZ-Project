@@ -2,54 +2,74 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="kicker"><span></span>{{ 'studio.specialty' | translate }}</p>
-        <h1 id="hero-title">{{ 'studio.line1' | translate }}<br><em>{{ 'studio.line2' | translate }}</em></h1>
-        <p class="intro">{{ 'studio.intro' | translate }}</p>
-        <a class="hero-directions" [href]="directions">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          {{ 'studio.directions' | translate }}
-        </a>
-        <div class="actions">
-          <a [href]="homeHref() + '#contact'" class="primary">{{ 'studio.quote' | translate }}</a>
-          <a [href]="homeHref() + '#work'" class="secondary">
-            {{ 'studio.viewWork' | translate }}
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>
-          </a>
+        <h1 id="hero-title">{{ 'studio.line1' | translate }} <em>{{ 'studio.line2' | translate }}</em></h1>
+        <div class="hero-visit">
+          <p class="intro">{{ 'studio.intro' | translate }}</p>
+          <div class="actions">
+            <a [href]="homeHref() + '#contact'" class="primary">{{ 'studio.quote' | translate }} <span aria-hidden="true">↗</span></a>
+            <a class="hero-directions" [href]="directions">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              {{ 'studio.directions' | translate }}
+            </a>
+          </div>
         </div>
       </div>
-      <div class="hero-stage">
-        <img [src]="heroPhoto.src" [attr.srcset]="heroPhoto.srcset"
-             [sizes]="heroPhotoSizes"
-             [width]="heroPhoto.width" [height]="heroPhoto.height"
-             [alt]="heroPhoto.alt[lang]" fetchpriority="high">
-      </div>
+      <figure class="hero-stage">
+        <img [src]="heroPhoto.src" [attr.srcset]="heroPhoto.srcset" [sizes]="heroPhotoSizes"
+             [width]="heroPhoto.width" [height]="heroPhoto.height" [alt]="heroPhoto.alt[lang]" fetchpriority="high">
+        <figcaption class="scroll-reveal"><span>{{ 'studio.workshopCaption' | translate }}</span><a [href]="homeHref() + '#work'">{{ 'studio.viewWork' | translate }} <span aria-hidden="true">↓</span></a></figcaption>
+      </figure>
     </div>
   </section>
 
   <section id="work" class="section work" aria-labelledby="service-title">
     <div class="wrap">
-      <div class="section-heading"><div><p class="kicker"><span></span>{{ 'studio.workshop' | translate }}</p><h2 id="service-title">{{ 'studio.services' | translate }}</h2></div>
-        <p>{{ 'studio.serviceIntro' | translate }}</p></div>
-      <div class="service-grid">
-        @for (s of services; track s.key) {
-          <article class="service" [id]="'service-' + s.key">
-            <img [src]="s.photo.src" [attr.srcset]="s.photo.srcset" sizes="(max-width: 700px) 89vw, (max-width: 1600px) 28vw, 450px" [width]="s.photo.width" [height]="s.photo.height" [alt]="s.photo.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
-            <h3>{{s.title | translate}}</h3><p>{{'studio.' + s.key | translate}}</p>
-            @if (s.key === 'paint') {
-              <a class="service-link" [href]="paintingPages[lang].path">{{ 'studio.paintDetails' | translate }}</a>
-            }
-          </article>
+      <div class="job-track" [style.--service-count]="services.length">
+        @if (servicePreview()) {
+          @for (s of services; track s.key) {
+            <span #serviceStop class="service-stop" [id]="'service-' + s.key" [style.--service-order]="$index" aria-hidden="true"></span>
+          }
         }
+        <div #jobSheet class="job-sheet">
+          <div class="jobs">
+            <h2 id="service-title" class="scroll-reveal">{{ 'studio.services' | translate }}</h2>
+            @for (s of services; track s.key) {
+              <article class="service" [class.current-service]="activeService() === $index" [attr.id]="servicePreview() ? null : 'service-' + s.key">
+                <h3>{{ s.title | translate }}</h3>
+                <div><p>{{ 'studio.' + s.key | translate }}</p>
+                  @if (s.key === 'paint') {
+                    <a class="service-link" [href]="paintingPages[lang].path">{{ 'studio.paintDetails' | translate }} <span aria-hidden="true">→</span></a>
+                  }
+                </div>
+                <ng-container *ngTemplateOutlet="processPhoto; context: { $implicit: s.photo }"></ng-container>
+              </article>
+            }
+          </div>
+          <div class="process-preview">
+            @for (s of services; track s.key) {
+              <div [class.current-photo]="activeService() === $index" [attr.aria-hidden]="activeService() !== $index">
+                <ng-container *ngTemplateOutlet="processPhoto; context: { $implicit: s.photo }"></ng-container>
+              </div>
+            }
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <ng-template #processPhoto let-photo>
+    <figure class="process">
+      <img class="scroll-reveal--photo" [class.scroll-reveal]="!servicePreview()" [src]="photo.src" [attr.srcset]="photo.srcset" [sizes]="servicePreview() ? '(max-width: 1600px) 40vw, 640px' : '(max-width: 1600px) 92vw, 1472px'"
+           [width]="photo.width" [height]="photo.height" [alt]="photo.alt[lang]" loading="lazy" decoding="async">
+      <figcaption>{{ photo.caption[lang] }}</figcaption>
+    </figure>
+  </ng-template>
+
   @if (pairs[pairIndex]; as pair) {
     <section id="comparison" class="comparison-block" aria-labelledby="comparison-title">
       <div class="wrap">
-        <div class="section-heading">
+        <div class="section-heading scroll-reveal">
           <div>
-            <p class="kicker"><span></span>{{ 'studio.result' | translate }}</p>
             <h2 id="comparison-title">{{ 'studio.compare' | translate }}</h2>
           </div>
           <p>{{ 'studio.comparisonIntro' | translate }}</p>
@@ -66,19 +86,23 @@
           }
           <figure class="comparison-figure">
             <div id="comparison-photos" class="compare-frame" [style.--split]="split + '%'">
-              <img [src]="pair.after.src" [attr.srcset]="pair.after.srcset" sizes="(max-width: 800px) 89vw, (max-width: 1600px) 59vw, 945px" [width]="pair.after.width" [height]="pair.after.height" [alt]="pair.after.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
-              <img class="before-image" [src]="pair.before.src" [attr.srcset]="pair.before.srcset" sizes="(max-width: 800px) 89vw, (max-width: 1600px) 59vw, 945px" [width]="pair.before.width" [height]="pair.before.height" [alt]="pair.before.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
+              <img [src]="pair.after.src" [attr.srcset]="pair.after.srcset" sizes="(max-width: 800px) 92vw, (max-width: 1600px) 63vw, 1008px" [width]="pair.after.width" [height]="pair.after.height" [alt]="pair.after.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
+              <img class="before-image" [src]="pair.before.src" [attr.srcset]="pair.before.srcset" sizes="(max-width: 800px) 92vw, (max-width: 1600px) 63vw, 1008px" [width]="pair.before.width" [height]="pair.before.height" [alt]="pair.before.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
               <span class="compare-label left">{{ 'studio.before' | translate }}</span><span class="compare-label right">{{ 'studio.after' | translate }}</span>
               <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
               <input type="range" min="0" max="100" [value]="split" (input)="split=+$any($event.target).value" [attr.aria-label]="'studio.compare' | translate" [attr.aria-valuetext]="split + '% ' + ('studio.before' | translate)" aria-describedby="comparison-hint">
             </div>
             <figcaption id="comparison-hint">{{ 'studio.drag' | translate }}</figcaption>
           </figure>
-          <div id="comparison-details" class="comparison-details">
+          <div id="comparison-details" class="comparison-details scroll-reveal">
             @for (project of pairs; track project.title.en) {
               <article [hidden]="pairIndex !== $index">
                 <h3>{{ project.title[lang] }}</h3>
                 <p>{{ project.description[lang] }}</p>
+                <div class="static-pair">
+                  <a [href]="project.before.src">{{ 'studio.before' | translate }}</a>
+                  <a [href]="project.after.src">{{ 'studio.after' | translate }}</a>
+                </div>
                 <a class="comparison-service" [href]="homeHref() + project.serviceHref">
                   {{ project.service[lang] }}
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></svg>
@@ -92,22 +116,22 @@
   }
 
   <section class="section finishes"><div class="wrap finish-layout">
-    <div class="section-heading"><div><p class="kicker"><span></span>{{'studio.materials' | translate}}</p><h2>{{'studio.finishes' | translate}}</h2></div><p>{{'studio.finishIntro' | translate}}</p></div>
+    <div class="section-heading scroll-reveal"><div><h2>{{'studio.finishes' | translate}}</h2></div><p>{{'studio.finishIntro' | translate}}</p></div>
     <app-studio-scene kind="panel" [english]="lang === 'en'"></app-studio-scene>
   </div></section>
 
   <section id="gallery" class="section gallery"><div class="wrap">
-    <div class="section-heading"><div><p class="kicker"><span></span>{{'navbar.Gallery' | translate}}</p><h2>{{'studio.projects' | translate}}</h2></div><p>{{'studio.galleryIntro' | translate}}</p></div>
+    <div class="section-heading scroll-reveal"><div><h2>{{'studio.projects' | translate}}</h2></div><p>{{'studio.galleryIntro' | translate}}</p></div>
     <div class="photo-grid">
       @for (p of gallery; track p.src; let i=$index) {
-        <button #photoButton type="button" (click)="openPhoto(i,photoButton)" class="photo" [attr.aria-label]="('studio.openPhoto' | translate) + ' — ' + p.alt[lang]">
-          <img [src]="p.src" [attr.srcset]="p.srcset" [sizes]="gallerySizes[$index < 2 ? $index : 2]" [width]="p.width" [height]="p.height" [alt]="p.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
+        <a #photoButton [href]="p.src" (click)="openPhoto($event,i,photoButton)" class="photo" [attr.aria-label]="('studio.openPhoto' | translate) + ' — ' + p.alt[lang]">
+          <img class="scroll-reveal scroll-reveal--photo" [src]="p.src" [attr.srcset]="p.srcset" [sizes]="gallerySizes[$first ? 0 : 1]" [width]="p.width" [height]="p.height" [alt]="p.alt[lang]" loading="lazy" decoding="async" fetchpriority="low">
           <span class="photo-caption">{{p.caption[lang]}} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
-        </button>
+        </a>
       }
     </div>
   </div></section>
-  <app-contactform></app-contactform>
+  <app-contactform [homeHref]="homeHref()"></app-contactform>
 </main>
 <dialog #viewer class="gallery-viewer" [attr.aria-label]="'navbar.Gallery' | translate"
         (close)="restoreFocus()" (click)="$event.target === viewer && closePhoto()"

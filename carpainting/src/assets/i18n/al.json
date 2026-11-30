@@ -71,7 +71,7 @@
       "img_3": "Polir i pjeseve"
     },
     "layout_3": {
-      "paint": "Riparim",
+      "paint": "Karroceri",
       "img_1": "Mbulim për ngjyrosje",
       "img_2": "Riparimi i përplasjes së pasme",
       "img_3": "Përgatitja e paneleve trupore"
@@ -82,7 +82,7 @@
     "navigation": "Navigimi në fund të faqes",
     "social": "Rrjetet sociale",
     "welcome": "Mirë se vini te Naseri!",
-    "welcome_p": "Shërbimet tona përdorin metoda moderne të restaurimit të bojës për të rinovuar përfundimin e automjetit tuaj. Ne heqim me përpikëri oksidimin dhe njollat ​​e vogla, duke rikthyer shkëlqimin dhe butësinë origjinale të bojës së makinës suaj.",
+    "welcome_p": "Ngjyrosje, riparim karrocerie dhe polirim në Greikoc, Suharekë.",
     "office": "Zyrja",
     "links": "Linqet",
     "get_in": "Kontaktet",
@@ -96,13 +96,14 @@
     "theme": "Tema e çelët",
     "darkTheme": "Tema e errët",
     "quote": "Kërko ofertë",
+    "workshopCaption": "Kabina e ngjyrosjes, Greikoc",
     "specialty": "Auto Ngjyrosje Naseri",
     "line1": "Ngjyrosje dhe riparim",
     "line2": "veturash në Suharekë.",
     "intro": "Punëtoria Auto Ngjyrosje Naseri gjendet në Greikoc, në komunën e Suharekës (Therandë), Kosovë.",
     "viewWork": "Shiko punën tonë",
     "workshop": "Punëtoria",
-    "services": "Shërbimet tona",
+    "services": "Punët që bëjmë",
     "serviceIntro": "Nga një panel i vetëm deri te ngjyrosja e plotë, njihuni me punën që bëjmë në punishte.",
     "paint": "Ngjyrosje e pjesshme dhe e plotë, nga përgatitja e paneleve deri te shtresa përfundimtare.",
     "polish": "Korrigjim i bojës, polirim i fenerëve dhe heqje e oksidimit e defekteve të vogla.",
@@ -114,10 +115,10 @@
     "after": "Pas",
     "drag": "Rrëshqit për të krahasuar",
     "materials": "Materialet",
-    "finishes": "Eksploro llojet e bojës",
+    "finishes": "Si bie drita mbi bojë",
     "finishIntro": "Këto mostra ilustruese tregojnë si reflektohet e njëjta dritë mbi secilin lloj boje.",
     "projects": "Nga punëtoria",
-    "galleryIntro": "Vetura të përfunduara dhe detaje të bojës nga punëtoria jonë.",
+    "galleryIntro": "Vija e dritës mbi derë, harku i rrotës dhe vetura e plotë nën dritat e kabinës.",
     "openPhoto": "Hap fotografinë",
     "close": "Mbyll fotografinë",
     "prev": "Fotografia e mëparshme",
@@ -126,6 +127,6 @@
     "directions": "Udhëzime për në punëtori",
     "country": "Kosovë",
     "paintDetails": "Shiko shërbimin e ngjyrosjes",
-    "comparisonIntro": "Krahaso gjendjen para dhe pas riparimit të derës dhe polirimit të fenerit."
+    "comparisonIntro": "Lëviz vijën mbi foto për të parë ku ishte dëmtimi dhe si duket pjesa pas punës."
   }
 }

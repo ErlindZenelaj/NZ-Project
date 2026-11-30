@@ -58,7 +58,7 @@
   },
   "painting": {
     "layout_1": {
-      "paint": "Paint Job",
+      "paint": "Repainting",
       "img_1": "Car Painting",
       "img_2": "Modern Technology",
       "img_3": "Partial Painting",
@@ -71,7 +71,7 @@
       "img_3": "Part polishing"
     },
     "layout_3": {
-      "paint": "Repair",
+      "paint": "Bodywork",
       "img_1": "Covering for Painting",
       "img_2": "Rear Collision Repair",
       "img_3": "Body Panels Preparation"
@@ -82,7 +82,7 @@
     "navigation": "Footer navigation",
     "social": "Social",
     "welcome": "Welcome to Naseri!",
-    "welcome_p": "Our services employ state-of-the-art paint restoration methods to rejuvenate your vehicle’s finish. We meticulously remove oxidation and minor blemishes, restoring the original brilliance and smoothness of your car’s paint.",
+    "welcome_p": "Paint, bodywork and polishing in Greikoc, Suharekë.",
     "office": "Office",
     "links": "Links",
     "get_in": "Get in touch",
@@ -96,13 +96,14 @@
     "theme": "Light theme",
     "darkTheme": "Dark theme",
     "quote": "Request a quote",
+    "workshopCaption": "The paint booth, Greikoc",
     "specialty": "Auto Ngjyrosje Naseri",
     "line1": "Car painting and repair",
     "line2": "in Suharekë.",
     "intro": "Find Auto Ngjyrosje Naseri in Greikoc, in the municipality of Suharekë (Therandë), Kosovo.",
     "viewWork": "View our work",
     "workshop": "The workshop",
-    "services": "Our services",
+    "services": "Workshop services",
     "serviceIntro": "From a single panel to a complete repaint, explore the work we do in the shop.",
     "paint": "Partial and full-body painting, from prepared panels to the final coat.",
     "polish": "Paint correction, headlight polishing and removal of oxidation and minor imperfections.",
@@ -114,10 +115,10 @@
     "after": "After",
     "drag": "Slide to compare",
     "materials": "Material study",
-    "finishes": "Explore the finishes",
+    "finishes": "Paint under the light",
     "finishIntro": "These illustrative samples show how the same light reflects across each finish.",
     "projects": "From the workshop",
-    "galleryIntro": "Finished vehicles and close-up paint details from our workshop.",
+    "galleryIntro": "From a reflection along a door to the whole car under the booth lights.",
     "openPhoto": "Open photo",
     "close": "Close viewer",
     "prev": "Previous photo",
@@ -126,6 +127,6 @@
     "directions": "Directions to the workshop",
     "country": "Kosovo",
     "paintDetails": "See car painting services",
-    "comparisonIntro": "Compare the door panel and headlight before and after the repair and polishing work."
+    "comparisonIntro": "Move the line across the photo to see the damage and the finished repair."
   }
 }

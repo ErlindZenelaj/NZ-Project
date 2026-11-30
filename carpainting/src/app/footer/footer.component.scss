@@ -1,7 +1,8 @@
 :host { display: block; }
 
 footer {
-  background: var(--bg); color: var(--text);
+  --text: #f7f5ef; --muted: #c2c4bb; --line: #565b51; --accent: #a4d5f1;
+  background: #222420; color: var(--text);
   padding: clamp(3rem, 6vw, 6rem) 0 1.75rem;
   border-top: 1px solid var(--line);
 }
@@ -23,8 +24,8 @@ a:hover { text-decoration: underline; text-underline-offset: .25rem; }
   min-height: 44px;
 }
 .social-link svg { flex: 0 0 18px; color: var(--accent); }
-.wordmark { padding: 0; }
-.wordmark img { display: block; width: 68px; height: auto; }
+.wordmark { display: inline-flex; align-items: center; gap: .7rem; padding: 0; font: 700 clamp(2.5rem, 4vw, 4rem)/1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.wordmark img { display: block; width: 48px; height: auto; }
 .brand-block p { margin: 1rem 0 0; color: var(--muted); line-height: 1.6; max-width: 32ch; }
 .rights { border-top: 1px solid var(--line); margin: 2.5rem 0 0; padding-top: 1.25rem; color: var(--muted); font-size: .875rem; }
 @media (max-width: 60rem) { .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }

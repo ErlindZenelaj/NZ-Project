@@ -1,12 +1,12 @@
 <footer>
   <div class="footer-inner">
     <div class="footer-grid">
-      <div class="brand-block">
-        <a [href]="homeHref() + '#home'" class="wordmark"><img src="assets/images/naseri-emblem.svg" width="52" height="52" alt="Auto Ngjyrosje Naseri" loading="lazy"></a>
+      <div class="brand-block scroll-reveal">
+        <a [href]="homeHref() + '#home'" class="wordmark"><img src="assets/images/naseri-emblem.svg" width="52" height="52" alt="Auto Ngjyrosje Naseri" loading="lazy"><span aria-hidden="true">Naseri</span></a>
         <p>{{ 'footer.welcome_p' | translate }}</p>
       </div>
       <div id="studio-details" tabindex="-1">
-        <h2>{{ 'footer.contact_details' | translate }}</h2>
+        <h2 class="scroll-reveal">{{ 'footer.contact_details' | translate }}</h2>
         <address>
           <a [href]="workshopMap">{{ workshopLocation }}, {{ 'studio.country' | translate }}</a>
           <a href="mailto:naserzenelaj77&#64;gmail.com">naserzenelaj77&#64;gmail.com</a>
@@ -14,13 +14,13 @@
         </address>
       </div>
       <nav [attr.aria-label]="'footer.navigation' | translate">
-        <h2>{{ 'footer.links' | translate }}</h2>
+        <h2 class="scroll-reveal">{{ 'footer.links' | translate }}</h2>
         @for (link of links; track link) {
           <a [href]="homeHref() + '#' + link.toLowerCase()">{{ ('navbar.' + link) | translate }}</a>
         }
       </nav>
       <div>
-        <h2>{{ 'footer.social' | translate }}</h2>
+        <h2 class="scroll-reveal">{{ 'footer.social' | translate }}</h2>
         <a href="https://www.facebook.com/share/18dgBz57gt/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-link">
           <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
             <path d="M8.002 0C3.581 0 0 3.582 0 8.002c0 4.019 2.935 7.347 6.75 7.935V10.39H4.897V8.002h1.853V6.243c0-1.834 1.109-2.84 2.727-2.84.773 0 1.436.057 1.628.082v1.89h-1.116c-.876 0-1.046.417-1.046 1.03v1.352h2.092l-.273 2.388h-1.82v5.547C13.065 15.352 16 12.02 16 8.002 16 3.582 12.42 0 8.002 0z"/>

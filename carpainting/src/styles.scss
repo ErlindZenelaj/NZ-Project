@@ -29,24 +29,24 @@
 
 :root {
   color-scheme: light;
-  --bg: #fafaf7;
-  --surface: #eaf0f3;
-  --text: #102431;
-  --muted: #445965;
-  --line: #bbcbd2;
-  --accent: #00649a;
-  --button: #005e94;
+  --bg: #f7f5ef;
+  --surface: #edeae1;
+  --text: #232522;
+  --muted: #555951;
+  --line: #c6c6ba;
+  --accent: #075983;
+  --button: #075983;
   --button-ink: #fff;
-  --gutter: clamp(20px,5.5vw,88px);
+  --gutter: clamp(16px,4vw,64px);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #101a21;
-  --surface: #192730;
+  --bg: #20221f;
+  --surface: #292c27;
   --text: #f4f1ec;
-  --muted: #b7c9d3;
-  --line: #40515c;
+  --muted: #c2c4bb;
+  --line: #555a50;
   --accent: #79caff;
   --button: #8ad1ff;
   --button-ink: #082339;
@@ -118,6 +118,30 @@ h1,h2,h3 {
 @media (forced-colors: active) {
   :where(a, button, input, textarea, summary, [role='slider']):focus-visible {
     border-block-end: 3px solid Highlight;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .scroll-reveal:not(:focus-within) {
+      animation: section-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .scroll-reveal--photo {
+      --entry-offset: 3rem;
+      --entry-opacity: .55;
+      --entry-scale: .975;
+    }
+
+    @keyframes section-entry {
+      from {
+        opacity: var(--entry-opacity, .9);
+        transform: translateY(var(--entry-offset, 2.25rem)) scale(var(--entry-scale, 1));
+      }
+      to { opacity: 1; transform: none; }
+    }
   }
 }
 

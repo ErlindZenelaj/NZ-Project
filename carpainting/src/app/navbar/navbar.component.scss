@@ -29,9 +29,13 @@ nav,
 
 .brand {
   flex: 0 0 auto;
+  gap: .6rem;
   color: var(--text);
   text-decoration: none;
 }
+
+.wordmark { display: grid; font: 700 2rem/.95 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.wordmark small { font: 650 .57rem/1.5 'DM Sans', sans-serif; letter-spacing: .1em; }
 
 .brand img {
   display: block;
@@ -40,7 +44,6 @@ nav,
 }
 
 .mobile-actions,
-.mobile-wordmark,
 .theme-label {
   display: none;
 }
@@ -115,7 +118,7 @@ button {
   justify-content: center;
   min-height: 44px;
   padding-inline: 1rem;
-  border-radius: 3px;
+  border-radius: 0;
   color: var(--button-ink);
   background: var(--button);
   font-size: .88rem;
@@ -144,10 +147,7 @@ button {
 
   .brand img { width: 40px; }
 
-  .mobile-wordmark {
-    display: block;
-    font: 700 1.65rem/1 'Barlow Condensed', sans-serif;
-  }
+  .wordmark { font-size: 1.65rem; }
 
   .mobile-actions {
     display: flex;
@@ -240,4 +240,10 @@ button {
     from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: translateY(0); }
   }
+}
+
+@media (max-width: 800px) and (scripting: none) {
+  nav { display: block; position: static; grid-column: 1 / -1; }
+  #menu-toggle, .theme { display: none; }
+  .nav-links { grid-template-columns: repeat(2, 1fr); }
 }

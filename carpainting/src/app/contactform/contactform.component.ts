@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { workshopMap } from '../site-pages';
@@ -12,6 +12,7 @@ import { Inquiry, InquiryForm } from './inquiry-form';
   styleUrl: './contactform.component.scss',
 })
 export class ContactformComponent extends InquiryForm {
+  readonly homeHref = input('/');
   readonly mapHref = workshopMap;
 
   protected async deliver(inquiry: Inquiry): Promise<void> {

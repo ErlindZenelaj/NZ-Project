@@ -6,13 +6,13 @@ The English and Albanian captions and alt text for each slot live beside its fil
 
 | Slot and filename stem | Crop | Focal point and current alt subject |
 | --- | --- | --- |
-| Homepage hero / workshop-restored | Landscape, 1533 × 1026. Export at 480, 768, 960 and 1533 px wide. | Center the Naseri sign above both workshop bays. Keep the paint booth visible and trim excess sky. |
+| Homepage hero / workshop-restored | Landscape, 1533 × 1026. Export at 480, 768, 960 and 1533 px wide. | Center the Naseri sign above both workshop bays. Keep the sign in the middle third vertically so it survives the shallow desktop panorama. The mobile crop shows both bays. |
 | Gallery / graphite-sedan | 3:2 landscape | Rear quarter of the graphite sedan under booth lights. Keep the roof and rear wheel visible. |
 | Gallery / red-hatch | 4:5 portrait | Window reflections running along the red doors. Leave the painted surfaces uninterrupted. |
 | Gallery / white-hatch | 9:8 near-square | Front three-quarter view of the white hatchback. Keep both headlamps and the near wheel visible. |
 | Gallery / midnight-coupe | 4:5 portrait | Dark blue coupe and window grid reflected across its hood. Keep the diagonal profile. |
 | Gallery detail / graphite-detail | 5:4 close-up | Light reflected along the door and front wheel arch. |
-| Service / paint | 3:2 landscape | Spray gun and exposed red rear panel in the paint booth. |
+| Service / paint | 3:2 landscape | Keep the spray gun and exposed boot lid visible in the homepage job sheet and the wider painting-page image. |
 | Service / polish | 3:2 landscape | Rotary pad meeting the red front fender. |
 | Service / repair | 3:2 landscape | Exposed rear structure during a collision repair. |
 | Comparison / door-before, door-after | 2:1 matched crop | Door seam and side moulding. Describe the dent and missing trim before, smooth reflections and restored trim after. |
